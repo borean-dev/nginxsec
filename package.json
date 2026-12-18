@@ -1,0 +1,18 @@
+{
+  "name": "nginxsec",
+  "version": "1.0.0",
+  "description": "Audit Nginx configs in CI for alias traversal, proxy SSRF, weak TLS, and missing security headers.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://nginxsec.borean.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/borean-dev/nginxsec.git"
+  },
+  "bin": {
+    "nginxsec": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test"
+  }
+}

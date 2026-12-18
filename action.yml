@@ -1,0 +1,25 @@
+name: NginxSec Reverse-Proxy Security Gate
+description: "Audit Nginx configs in CI for alias traversal, proxy SSRF, weak TLS, and missing security headers."
+branding: { icon: shield, color: green }
+inputs:
+  config:
+    description: Path to nginx.conf relative to the workspace
+    default: nginx.conf
+  fail-on:
+    description: Minimum severity to block the build
+    default: high
+  format:
+    description: Output format
+    default: github
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+    - shell: bash
+      env:
+        CONFIG_PATH: ${{ inputs.config }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        FORMAT: ${{ inputs.format }}
+      run: node "$GITHUB_ACTION_PATH/src/cli.ts" check --format "$FORMAT" --fail-on "$FAIL_ON" -- "$CONFIG_PATH"
